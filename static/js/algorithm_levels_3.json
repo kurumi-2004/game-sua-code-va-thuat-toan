@@ -1,0 +1,87 @@
+[
+  {
+    "id": 11,
+    "title": "Tìm tổng dãy con lớn nhất",
+    "description": "Viết hàm tìm tổng lớn nhất của một dãy con liên tiếp trong mảng cho trước (Maximum Subarray Problem).",
+    "category": "Quy hoạch động",
+    "difficulty": "Trung bình",
+    "initial_code": "def max_subarray_sum(nums):\n    # Viết code của bạn ở đây\n    pass",
+    "solution": "def max_subarray_sum(nums):\n    if not nums:\n        return 0\n    \n    current_sum = max_sum = nums[0]\n    \n    for num in nums[1:]:\n        current_sum = max(num, current_sum + num)\n        max_sum = max(max_sum, current_sum)\n    \n    return max_sum",
+    "test_cases": [
+      {"input": "[-2, 1, -3, 4, -1, 2, 1, -5, 4]", "expected": "6"},
+      {"input": "[1]", "expected": "1"},
+      {"input": "[5, 4, -1, 7, 8]", "expected": "23"},
+      {"input": "[-1, -2, -3, -4]", "expected": "-1"},
+      {"input": "[0, 0, 0, 0]", "expected": "0"}
+    ],
+    "hint": "Sử dụng thuật toán Kadane: Duy trì hai biến, current_sum (tổng dãy con hiện tại) và max_sum (tổng dãy con lớn nhất đã tìm thấy). Với mỗi phần tử, quyết định xem có nên bắt đầu dãy con mới hay tiếp tục dãy con hiện tại."
+  },
+  {
+    "id": 12,
+    "title": "Tìm số lần xuất hiện của mỗi phần tử",
+    "description": "Viết hàm đếm số lần xuất hiện của mỗi phần tử trong một mảng và trả về kết quả dưới dạng từ điển.",
+    "category": "Cấu trúc dữ liệu",
+    "difficulty": "Dễ",
+    "initial_code": "def count_elements(arr):\n    # Viết code của bạn ở đây\n    pass",
+    "solution": "def count_elements(arr):\n    counter = {}\n    \n    for element in arr:\n        if element in counter:\n            counter[element] += 1\n        else:\n            counter[element] = 1\n    \n    return counter",
+    "test_cases": [
+      {"input": "[1, 2, 3, 1, 2, 3, 1]", "expected": "{1: 3, 2: 2, 3: 2}"},
+      {"input": "['a', 'b', 'a', 'c', 'b', 'd']", "expected": "{'a': 2, 'b': 2, 'c': 1, 'd': 1}"},
+      {"input": "[1, 1, 1, 1]", "expected": "{1: 4}"},
+      {"input": "[]", "expected": "{}"},
+      {"input": "[True, False, True]", "expected": "{True: 2, False: 1}"}
+    ],
+    "hint": "Sử dụng từ điển (dictionary) để lưu trữ số lần xuất hiện của mỗi phần tử. Duyệt qua mảng, với mỗi phần tử, tăng giá trị tương ứng trong từ điển lên 1."
+  },
+  {
+    "id": 13,
+    "title": "Kiểm tra chuỗi đối xứng",
+    "description": "Viết hàm kiểm tra xem một chuỗi có phải là chuỗi đối xứng (palindrome) hay không, bỏ qua khoảng trắng, dấu câu và không phân biệt chữ hoa/thường.",
+    "category": "Xử lý chuỗi",
+    "difficulty": "Dễ",
+    "initial_code": "def is_palindrome(s):\n    # Viết code của bạn ở đây\n    pass",
+    "solution": "def is_palindrome(s):\n    # Loại bỏ các ký tự không phải chữ cái hoặc số và chuyển thành chữ thường\n    s = ''.join(c.lower() for c in s if c.isalnum())\n    \n    # Kiểm tra chuỗi đã xử lý có đối xứng không\n    return s == s[::-1]",
+    "test_cases": [
+      {"input": "'A man, a plan, a canal: Panama'", "expected": "True"},
+      {"input": "'race a car'", "expected": "False"},
+      {"input": "'Was it a car or a cat I saw?'", "expected": "True"},
+      {"input": "'No lemon, no melon'", "expected": "True"},
+      {"input": "'hello'", "expected": "False"}
+    ],
+    "hint": "Đầu tiên, xử lý chuỗi bằng cách loại bỏ tất cả các ký tự không phải chữ cái hoặc số và chuyển tất cả thành chữ thường. Sau đó, kiểm tra xem chuỗi đã xử lý có giống với chuỗi đảo ngược của nó không."
+  },
+  {
+    "id": 14,
+    "title": "Tìm phần tử xuất hiện nhiều nhất",
+    "description": "Viết hàm tìm phần tử xuất hiện nhiều nhất trong một mảng. Nếu có nhiều phần tử cùng xuất hiện nhiều nhất, trả về phần tử đầu tiên trong số đó.",
+    "category": "Cấu trúc dữ liệu",
+    "difficulty": "Dễ",
+    "initial_code": "def most_frequent(arr):\n    # Viết code của bạn ở đây\n    pass",
+    "solution": "def most_frequent(arr):\n    if not arr:\n        return None\n    \n    counter = {}\n    max_count = 0\n    most_frequent_element = arr[0]\n    \n    for element in arr:\n        if element in counter:\n            counter[element] += 1\n        else:\n            counter[element] = 1\n        \n        if counter[element] > max_count:\n            max_count = counter[element]\n            most_frequent_element = element\n    \n    return most_frequent_element",
+    "test_cases": [
+      {"input": "[1, 2, 3, 1, 2, 3, 1]", "expected": "1"},
+      {"input": "['a', 'b', 'a', 'c', 'b']", "expected": "'a'"},
+      {"input": "[3, 3, 1, 3, 2, 1]", "expected": "3"},
+      {"input": "[1]", "expected": "1"},
+      {"input": "[1, 2, 3, 4, 5]", "expected": "1"}
+    ],
+    "hint": "Sử dụng từ điển để đếm số lần xuất hiện của mỗi phần tử. Trong quá trình đếm, theo dõi phần tử nào xuất hiện nhiều nhất."
+  },
+  {
+    "id": 15,
+    "title": "Tìm hai số có tổng bằng target",
+    "description": "Viết hàm tìm vị trí của hai số trong mảng có tổng bằng target. Giả sử mỗi đầu vào chỉ có một lời giải và không được sử dụng cùng một phần tử hai lần.",
+    "category": "Mảng và Hashing",
+    "difficulty": "Trung bình",
+    "initial_code": "def two_sum(nums, target):\n    # Viết code của bạn ở đây\n    pass",
+    "solution": "def two_sum(nums, target):\n    # Sử dụng từ điển để lưu trữ giá trị và chỉ số\n    num_map = {}\n    \n    for i, num in enumerate(nums):\n        complement = target - num\n        \n        if complement in num_map:\n            return [num_map[complement], i]\n        \n        num_map[num] = i\n    \n    return []  # Không tìm thấy cặp số nào",
+    "test_cases": [
+      {"input": "[2, 7, 11, 15], 9", "expected": "[0, 1]"},
+      {"input": "[3, 2, 4], 6", "expected": "[1, 2]"},
+      {"input": "[3, 3], 6", "expected": "[0, 1]"},
+      {"input": "[1, 2, 3, 4, 5], 9", "expected": "[3, 4]"},
+      {"input": "[5, 2, 3, 1, 4], 8", "expected": "[0, 4]"}
+    ],
+    "hint": "Sử dụng từ điển để lưu trữ các số đã xét qua và chỉ số của chúng. Với mỗi số, kiểm tra xem phần bù của nó (target - num) đã tồn tại trong từ điển chưa."
+  }
+]

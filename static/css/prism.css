@@ -1,0 +1,221 @@
+/* PrismJS 1.29.0 - Enhanced Theme
+https://prismjs.com/download.html#themes=prism-okaidia&languages=markup+css+clike+javascript+python */
+
+/* Base Code Styling */
+code[class*=language-],
+pre[class*=language-] {
+  color: #f8f8f2;
+  background: none;
+  text-shadow: 0 1px rgba(0,0,0,.3);
+  font-family: 'JetBrains Mono', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 1em;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
+  hyphens: none;
+}
+
+/* Code Block Styling */
+pre[class*=language-] {
+  padding: 1.2em;
+  margin: .8em 0;
+  overflow: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+/* Background Colors */
+:not(pre)>code[class*=language-],
+pre[class*=language-] {
+  background: #1e1e2e; /* Darker background */
+}
+
+:not(pre)>code[class*=language-] {
+  padding: .2em .4em;
+  border-radius: 4px;
+  white-space: normal;
+  background: #2d2d40;
+}
+
+/* Line Highlight */
+.line-highlight {
+  background: rgba(255,255,255,0.08);
+  border-left: 3px solid #7e57c2;
+}
+
+.line-numbers .line-highlight:before,
+.line-numbers .line-highlight:after {
+  display: none;
+}
+
+/* Token Colors - Enhanced */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #a6accd;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #f8f8f2;
+}
+
+.token.namespace {
+  opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #ff7edb;
+}
+
+.token.boolean,
+.token.number {
+  color: #bd93f9;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #5fffaf;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+  color: #f8f8f2;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+  color: #ffcb6b;
+}
+
+.token.keyword {
+  color: #80cbc4;
+  font-weight: bold;
+}
+
+.token.regex,
+.token.important {
+  color: #f78c6c;
+}
+
+.token.important,
+.token.bold {
+  font-weight: 700;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Line Numbers */
+pre[class*="language-"].line-numbers {
+  position: relative;
+  padding-left: 3.8em;
+  counter-reset: linenumber;
+}
+
+pre[class*="language-"].line-numbers > code {
+  position: relative;
+  white-space: inherit;
+}
+
+.line-numbers .line-numbers-rows {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  font-size: 100%;
+  left: -3.8em;
+  width: 3em;
+  letter-spacing: -1px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  user-select: none;
+}
+
+.line-numbers-rows > span {
+  display: block;
+  counter-increment: linenumber;
+}
+
+.line-numbers-rows > span:before {
+  content: counter(linenumber);
+  color: rgba(255, 255, 255, 0.4);
+  display: block;
+  padding-right: 0.8em;
+  text-align: right;
+}
+
+/* Code Block Hover Effect */
+pre[class*=language-]:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+/* Algorithm Mode Specific Styles */
+.algorithm-mode pre[class*=language-] {
+  background: #0f172a; /* Darker blue for algorithm mode */
+  border-left: 4px solid #3b82f6;
+}
+
+.algorithm-mode .token.keyword {
+  color: #60a5fa; /* Brighter blue for keywords */
+}
+
+.algorithm-mode .token.function {
+  color: #f59e0b; /* Orange for functions */
+}
+
+.algorithm-mode .token.comment {
+  color: #64748b; /* Slate for comments */
+}
+
+/* Scrollbar Styling */
+pre[class*=language-]::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+pre[class*=language-]::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+  border-radius: 8px;
+}
+
+pre[class*=language-]::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+pre[class*=language-]::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.2);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}

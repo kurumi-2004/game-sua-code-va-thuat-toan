@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Im Good Developer - Trò chơi sửa code</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/prism.css">
+    <!-- Thêm CodeMirror CSS -->
+    <style>
+        .CodeMirror {
+            height: 400px;
+            border: 1px solid #3a3d4d;
+            font-family: 'Fira Code', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        .cm-dracula {
+            background-color: #282a36;
+            color: #f8f8f2;
+        }
+        .CodeMirror-linenumber {
+            color: #6272a4;
+        }
+        
+        @media (min-width: 1200px) {
+            .CodeMirror {
+                height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .CodeMirror {
+                height: 300px;
+                font-size: 14px;
+            }
+        }
+        
+        /* Ngăn chặn copy-paste từ bên ngoài */
+        .CodeMirror-code {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        /* Cho phép chọn text trong editor nhưng ngăn copy */
+        .CodeMirror textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Im Good Developer</h1>
+            <p>Trò chơi sửa code, tối ưu thuật toán và giải các bài toán lập trình</p>
+            <div class="tabs">
+                <div class="tab active" data-tab="code">Sửa Code</div>
+                <div class="tab" data-tab="algorithm">Thuật Toán</div>
+            </div>
+            <div class="score-container">
+                <div class="total-score">
+                    Tổng điểm: <span id="total-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Game sửa code -->
+            <div id="code-game" class="game-section active">
+                <div class="game-container">
+                    <div class="level-info">
+                        <h2 id="level-title">Màn 1: Bắt đầu hành trình</h2>
+                        <p id="level-description">Hãy sửa lỗi trong đoạn code sau để nó in ra "Hello, World!"</p>
+                        <p id="level-difficulty">Độ khó: Dễ</p>
+                    </div>
+
+                    <div class="code-container">
+                        <textarea id="code-editor" class="code-editor">print("Hello, Word!")</textarea>
+                    </div>
+
+                    <div class="controls">
+                        <button id="submit-btn" class="btn">Kiểm tra</button>
+                        <button id="hint-btn" class="btn">Gợi ý</button>
+                        <button id="next-btn" class="btn" disabled>Tiếp theo</button>
+                    </div>
+
+                    <div id="result-container" class="result-container" style="display: none;">
+                        <h3>Kết quả:</h3>
+                        <pre id="result-text"></pre>
+                    </div>
+
+                    <div id="hint-container" class="hint-container" style="display: none;">
+                        <h3>Gợi ý:</h3>
+                        <p id="hint-text"></p>
+                    </div>
+                </div>
+
+                <div class="level-selection">
+                    <h3>Danh sách màn chơi</h3>
+                    <div id="level-list" class="level-list">
+                        <!-- Danh sách màn chơi sẽ được tạo bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game thuật toán -->
+            <div id="algorithm-game" class="game-section">
+                <div class="algorithm-container">
+                    <div class="algorithm-level-info">
+                        <h2 id="algorithm-level-title">Màn 1: Tìm số lớn nhất</h2>
+                        <p id="algorithm-level-description">Viết hàm tìm số lớn nhất trong một mảng số nguyên.</p>
+                        <p id="algorithm-level-category">Phân loại: Cơ bản</p>
+                        <p id="algorithm-level-difficulty">Độ khó: Dễ</p>
+                    </div>
+
+                    <div class="algorithm-code-container">
+                        <textarea id="algorithm-code-editor" class="code-editor">def find_max(arr):
+    # Viết code của bạn ở đây
+    pass</textarea>
+                    </div>
+
+                    <div class="algorithm-controls">
+                        <button id="algorithm-submit-btn" class="btn">Kiểm tra</button>
+                        <button id="algorithm-hint-btn" class="btn">Gợi ý</button>
+                        <button id="algorithm-next-btn" class="btn" disabled>Tiếp theo</button>
+                    </div>
+
+                    <div id="algorithm-result-container" class="result-container" style="display: none;">
+                        <h3>Kết quả:</h3>
+                        <pre id="algorithm-result-text"></pre>
+                    </div>
+
+                    <div id="algorithm-hint-container" class="hint-container" style="display: none;">
+                        <h3>Gợi ý:</h3>
+                        <p id="algorithm-hint-text"></p>
+                    </div>
+                </div>
+
+                <div class="algorithm-level-selection">
+                    <h3>Danh sách bài toán</h3>
+                    <div class="algorithm-score-display">
+                        <span>Điểm thuật toán: </span>
+                        <span id="algorithm-score-value">0</span>
+                    </div>
+                    <div id="algorithm-level-list" class="level-list">
+                        <!-- Danh sách bài toán sẽ được tạo bằng JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Im Good Developer. Tất cả quyền được bảo lưu.</p>
+        </footer>
+    </div>
+
+    <!-- Thêm CodeMirror -->
+    <script src="static/js/codemirror.js"></script>
+    <script src="static/js/prism.js"></script>
+    <script src="static/js/levels.js"></script>
+    <script src="static/js/game.js"></script>
+    <script src="static/js/algorithm_levels.js"></script>
+    <script src="static/js/algorithm_game.js"></script>
+</body>
+</html>
